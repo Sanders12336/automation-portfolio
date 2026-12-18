@@ -1,0 +1,802 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const technologies = [
+  "n8n",
+  "AssemblyAI",
+  "OpenRouter",
+  "Google Drive",
+  "Data Tables",
+  "LLM Integration",
+];
+---
+
+<Layout>
+  <main>
+    <section class="project-hero">
+      <a href="/#projects" class="back-link">← Back to Projects</a>
+
+      <p class="eyebrow">AI AUTOMATION · SPEECH ANALYTICS</p>
+
+      <h1>Call Quality Analysis v1</h1>
+
+      <p class="project-intro">
+        An AI-powered system that analyzes customer service calls,
+        identifies potential service issues and helps managers monitor
+        call quality without manually listening to every recording.
+      </p>
+
+      <div class="project-meta">
+        <span>Project Type: AI Automation</span>
+        <span>Status: In Development</span>
+      </div>
+
+      <div class="technology-list">
+        {technologies.map((technology) => (
+          <span>{technology}</span>
+        ))}
+      </div>
+    </section>
+
+    <section class="project-section">
+      <p class="eyebrow">01 · BUSINESS CHALLENGE</p>
+      <h2>The Problem</h2>
+
+      <p>
+        Customer support calls are stored in Google Drive, but managers 
+        cannot manually review every recording. 
+        <br />
+        As a result, call quality monitoring is inconsistent, making it difficult to identify service issues,
+        evaluate operator performance, and maintain consistent customer service standards. 
+      </p>
+    </section>
+
+    <section class="project-section">
+      <p class="eyebrow">02 · SOLUTION</p>
+      <h2>AI-Powered Call Analysis</h2>
+
+      <p>
+      The system automatically transcribes Ukrainian customer calls,
+      identifies sentiment and evaluates key aspects of operator performance.
+      It then stores structured analysis results, making conversations easier
+      to review, compare and use for service quality improvement.
+      </p>
+    </section>
+
+    <section class="project-section">
+      <p class="eyebrow">03 · SYSTEM ARCHITECTURE</p>
+      <h2>How the System Works</h2>
+
+      <p>
+        The automation connects cloud storage, speech recognition,
+        AI analysis and structured data storage into one workflow.
+      </p>
+
+      <div class="architecture">
+  <div class="architecture-flow">
+
+    <div class="architecture-card">
+      <span class="architecture-number">01</span>
+      <div>
+        <strong>Google Sheets</strong>
+        <p>Incoming call records and audio file links</p>
+      </div>
+    </div>
+
+    <div class="architecture-arrow">↓</div>
+
+    <div class="architecture-card">
+      <span class="architecture-number">02</span>
+      <div>
+        <strong>n8n Workflow</strong>
+        <p>Scheduled check and duplicate detection</p>
+      </div>
+    </div>
+
+    <div class="architecture-arrow">↓</div>
+
+    <div class="architecture-card">
+      <span class="architecture-number">03</span>
+      <div>
+        <strong>Google Drive</strong>
+        <p>Audio file download</p>
+      </div>
+    </div>
+
+    <div class="architecture-arrow">↓</div>
+
+    <div class="architecture-card">
+      <span class="architecture-number">04</span>
+      <div>
+        <strong>AssemblyAI</strong>
+        <p>Ukrainian speech transcription and speaker diarization</p>
+      </div>
+    </div>
+
+    <div class="architecture-arrow">↓</div>
+
+    <div class="architecture-card">
+      <span class="architecture-number">05</span>
+      <div>
+        <strong>n8n Processing</strong>
+        <p>Transcription validation and dialogue formatting</p>
+      </div>
+    </div>
+
+    <div class="architecture-arrow">↓</div>
+
+    <div class="architecture-card architecture-ai">
+      <span class="architecture-number">06</span>
+      <div>
+        <strong>OpenRouter · AI</strong>
+        <p>Sentiment analysis and operator performance evaluation</p>
+      </div>
+    </div>
+
+    <div class="architecture-arrow">↓</div>
+
+    <div class="architecture-card">
+      <span class="architecture-number">07</span>
+      <div>
+        <strong>n8n Data Tables</strong>
+       <p>Storage of call metadata, transcripts and AI analysis results</p>
+      </div>
+    </div>
+
+    <div class="architecture-arrow">↓</div>
+
+    <div class="architecture-card">
+      <span class="architecture-number">08</span>
+      <div>
+        <strong>Google Sheets</strong>
+        <p>Processing status update</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="architecture-footer">
+    <span class="status-dot"></span>
+    Error handling through a separate Universal Error Logger workflow
+  </div>
+</div>
+    </section>
+<section class="project-section">
+  <p class="eyebrow">04 · WORKFLOW</p>
+  <h2>Automated Call Processing Pipeline</h2>
+
+  <p>
+    The workflow runs on a scheduled basis and processes new call
+    recordings individually. It checks previously processed files,
+    transcribes audio, analyzes conversations with AI and stores
+    structured results.
+  </p>
+
+  <div class="workflow-steps">
+
+    <article class="workflow-step">
+      <span class="workflow-number">01</span>
+      <div>
+        <h3>Scheduled Data Collection</h3>
+        <p>
+          Every two minutes, n8n checks Google Sheets for call records
+          and extracts Google Drive file IDs from recording links.
+        </p>
+      </div>
+    </article>
+
+    <article class="workflow-step">
+      <span class="workflow-number">02</span>
+      <div>
+        <h3>Duplicate Detection</h3>
+        <p>
+          The system compares incoming file IDs with records stored
+          in the call_analysis Data Table and filters out previously
+          <br />
+          processed recordings.
+        </p>
+      </div>
+    </article>
+
+    <article class="workflow-step">
+      <span class="workflow-number">03</span>
+      <div>
+        <h3>Audio Retrieval and Upload</h3>
+        <p>
+          New recordings are processed individually. n8n downloads
+          audio files from Google Drive and uploads them to AssemblyAI.
+        </p>
+      </div>
+    </article>
+
+    <article class="workflow-step">
+      <span class="workflow-number">04</span>
+      <div>
+        <h3>Speech-to-Text and Diarization</h3>
+        <p>
+          AssemblyAI transcribes Ukrainian speech and identifies
+          individual speakers, with two expected participants.
+        </p>
+      </div>
+    </article>
+
+    <article class="workflow-step">
+      <span class="workflow-number">05</span>
+      <div>
+        <h3>Transcription Validation</h3>
+        <p>
+       n8n waits for the transcription job,
+        checks its status and validates the result. If processing is not yet complete,
+        <br />
+        the workflow continues checking until the transcript is ready.
+        </p>
+      </div>
+    </article>
+
+    <article class="workflow-step">
+      <span class="workflow-number">06</span>
+      <div>
+        <h3>AI-Powered Conversation Analysis</h3>
+        <p>
+          The transcript is formatted into a dialogue and sent to an
+          AI model through OpenRouter. The model evaluates customer
+          <br />
+          sentiment and operator performance using predefined criteria.
+        </p>
+      </div>
+    </article>
+
+    <article class="workflow-step">
+      <span class="workflow-number">07</span>
+      <div>
+        <h3>Structured Data Storage</h3>
+        <p>
+        Call metadata, formatted transcripts and AI-generated analysis
+        results are stored in the n8n Data Table for further review
+        <br />
+        and reporting.
+        </p>
+      </div>
+    </article>
+
+    <article class="workflow-step">
+      <span class="workflow-number">08</span>
+      <div>
+        <h3>Processing Status Update</h3>
+        <p>
+          After the results are stored, the corresponding Google Sheets
+          record is updated with the status "Done".
+        </p>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="workflow-note">
+    <strong>Error handling:</strong>
+    Transcription and HTTP errors are routed to a separate
+    Universal Error Logger workflow.
+  </div>
+  </section>
+  <section class="project-section">
+  <p class="eyebrow">05 · RESULTS & BUSINESS IMPACT</p>
+  <h2>From Manual Listening to Structured Insights</h2>
+
+  <p>
+  The system transforms unstructured call recordings into structured
+  insights, helping managers monitor customer service quality,
+  evaluate operator performance and identify potential issues
+  without manually reviewing every conversation.
+  </p>
+
+  <div class="impact-grid">
+
+    <article class="impact-card">
+      <h3>Reduced Manual Work</h3>
+      <p>
+    Automates audio processing, transcription and initial call
+    evaluation, reducing the time managers spend on routine
+    call reviews.
+    </p>
+    </article>
+
+    <article class="impact-card">
+      <h3>Consistent Evaluation</h3>
+      <p>
+        Applies predefined criteria to assess customer sentiment,
+        operator performance and issue resolution.
+      </p>
+    </article>
+
+    <article class="impact-card">
+      <h3>Structured Data</h3>
+      <p>
+      Stores call metadata, transcripts and AI-generated analysis
+      results in structured Data Tables, making conversations easier
+      to review,
+      <br />
+      compare and analyze.
+      </p>
+    </article>
+
+    <article class="impact-card">
+      <h3>Faster Issue Detection</h3>
+      <p>
+        Helps managers identify negative customer experiences
+        and potential service problems more efficiently.
+      </p>
+    </article>
+
+  </div>
+
+  <p class="economics-note">
+    These are expected business benefits. Actual performance and
+    time savings will be validated through testing and economic analysis.
+  </p>
+  </section>
+
+ <section class="project-section">
+  <p class="eyebrow">06 · PROJECT ECONOMICS</p>
+  <h2>Measuring Business Value</h2>
+
+  <p>
+    The economic model evaluates how automated call quality analysis
+    can reduce operational workload, improve monitoring efficiency
+    and generate measurable business value.
+  </p>
+
+  <div class="impact-grid">
+
+    <article class="impact-card">
+      <h3>Operational Costs</h3>
+      <p>
+        Estimates monthly infrastructure and API expenses,
+        including audio transcription, AI analysis and hosting.
+      </p>
+    </article>
+
+    <article class="impact-card">
+      <h3>Time Savings</h3>
+      <p>
+        Compares manual call review time with the time required
+        for automated processing and human verification.
+      </p>
+    </article>
+
+    <article class="impact-card">
+      <h3>Financial Impact</h3>
+      <p>
+        Calculates the potential value of released employee capacity
+        and the effect of reduced manual workload.
+      </p>
+    </article>
+
+    <article class="impact-card">
+      <h3>Return on Investment</h3>
+      <p>
+        Estimates initial development costs, monthly operating
+        expenses and the potential project payback period.
+      </p>
+    </article>
+
+  </div>
+
+  <h3>Evaluation Scenarios</h3>
+
+  <p>
+    The model considers three monthly call volumes:
+    500, 1,000 and 2,000 calls.
+  </p>
+
+  <div class="economics-table-wrapper">
+    <table class="economics-table">
+      <thead>
+        <tr>
+          <th>Key Metric</th>
+          <th>500 Calls</th>
+          <th>1,000 Calls</th>
+          <th>2,000 Calls</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Time Capacity Released</td>
+          <td>50 hours</td>
+          <td>100 hours</td>
+          <td>200 hours</td>
+        </tr>
+        <tr>
+          <td>Manual Review Cost Before Automation</td>
+          <td>11,666.67 UAH</td>
+          <td>23,333.33 UAH</td>
+          <td>46,666.67 UAH</td>
+        </tr>
+        <tr>
+          <td>Human QA Cost After Automation</td>
+          <td>1,666.67 UAH</td>
+          <td>3,333.33 UAH</td>
+          <td>6,666.67 UAH</td>
+        </tr>
+        <tr>
+          <td>AssemblyAI Services</td>
+          <td>119 UAH</td>
+          <td>238 UAH</td>
+          <td>476 UAH</td>
+        </tr>
+        <tr>
+          <td>VPS Hosting</td>
+          <td>450 UAH</td>
+          <td>450 UAH</td>
+          <td>450 UAH</td>
+        </tr>
+        <tr>
+          <td>Total Monthly Cost After Automation</td>
+          <td>2,235.67 UAH</td>
+          <td>4,021.33 UAH</td>
+          <td>7,592.67 UAH</td>
+        </tr>
+        <tr>
+          <td>Estimated Monthly Operational Benefit</td>
+          <td>9,431 UAH</td>
+          <td>19,312 UAH</td>
+          <td>39,074 UAH</td>
+        </tr>
+        <tr>
+          <td>Estimated Operational</td>
+          <td>80.8%</td>
+          <td>82.8%</td>
+          <td>83.7%</td>
+        </tr>
+        <tr>
+          <td>Initial Development Investment</td>
+          <td>20,000 UAH</td>
+          <td>20,000 UAH</td>
+          <td>20,000 UAH</td>
+        </tr>
+        <tr>
+          <td>Estimated Payback Period</td>
+          <td>2.12 months</td>
+          <td>1.04 months</td>
+          <td>0.51 months</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="economics-assumptions">
+    <h3>Calculation Assumptions</h3>
+    <p>
+    The model assumes an average call duration of 2 minutes,
+    manual review time of 7 minutes per call and 1 minute
+    for human verification after automation. The illustrative
+    labor rate is 200 UAH per hour. AssemblyAI transcription
+    and speaker diarization are estimated at $0.17 per audio hour.
+    OpenRouter costs are assumed to be zero based on free-model usage.
+    Production VPS hosting is budgeted at 10 EUR per month.
+    Development investment is estimated at 40 hours
+    at 500 UAH per hour.
+    </p>
+  </div>
+
+  <p class="economics-note">
+    All financial results are modelled estimates based on
+    explicitly stated assumptions. Released employee capacity
+    does not automatically represent direct cash savings.
+    Actual financial impact depends on implementation,
+    operating costs and how the released capacity is used.
+    Taxes, currency conversion fees, telephony, storage,
+    maintenance, retries, paid AI models and additional
+    infrastructure costs are excluded from this model.
+  </p>
+</section>
+<section class="project-section">
+  <p class="eyebrow">07 · NEXT STEPS</p>
+  <h2>From Prototype to Production</h2>
+
+  <p>
+  The current version demonstrates a working automated call
+  processing pipeline. The next development stages focus on
+  expanding testing, validating analysis quality and preparing
+  the system for reliable production use.
+  </p>
+
+  <div class="impact-grid">
+
+    <article class="impact-card">
+      <h3>Workflow Testing</h3>
+      <p>
+      Test the workflow with a broader range of call recordings,
+      verify processing consistency and strengthen error handling
+      under different 
+      <br /> execution scenarios.
+      </p>
+    </article>
+
+    <article class="impact-card">
+      <h3>Analysis Quality</h3>
+      <p>
+      Evaluate AI analysis accuracy against manually reviewed calls
+      and refine assessment criteria based on identified discrepancies.
+      </p>
+    </article>
+
+    <article class="impact-card">
+      <h3>Reporting & Dashboard</h3>
+      <p>
+        Explore a reporting interface for reviewing call quality,
+        customer sentiment and recurring service issues.
+      </p>
+    </article>
+
+    <article class="impact-card">
+      <h3>Deployment</h3>
+      <p>
+      Prepare a production environment on a VPS, configure reliable
+      scheduled execution and establish monitoring and error handling
+      <br /> for continuous operation.
+      </p>
+    </article>
+
+  </div>
+</section>
+</main>
+</Layout>
+
+<style>
+  main {
+    color: #172b4d;
+  }
+
+  .project-hero,
+  .project-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 32px;
+  }
+
+  .project-hero {
+    padding-top: 48px;
+    padding-bottom: 80px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 48px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 850px;
+    margin: 20px 0;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+  }
+
+  h2 {
+  margin: 12px 0 24px;
+  font-size: clamp(36px, 4vw, 42px);
+  line-height: 1.2;
+}
+
+  .project-intro {
+    max-width: 800px;
+    color: #64748b;
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 28px;
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  .technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .technology-list span {
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #334e9a;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .project-section {
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .project-section > p:not(.eyebrow) {
+    max-width: 850px;
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .architecture {
+  margin-top: 36px;
+  padding: 36px 24px;
+  border-radius: 18px;
+  background: #f7f9fc;
+  border: 1px solid #e2e8f0;
+}
+
+.architecture-flow {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.architecture-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.architecture-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #eef2ff;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.architecture-card strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #172b4d;
+  font-size: 16px;
+}
+
+.architecture-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.architecture-arrow {
+  padding: 9px 0;
+  color: #94a3b8;
+  font-size: 22px;
+  text-align: center;
+}
+
+.architecture-ai {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.architecture-ai .architecture-number {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.architecture-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #14b8a6;
+}
+
+  .economics-note {
+    font-size: 14px !important;
+  }
+  .economics-assumptions {
+  margin: 24px 0 32px;
+  padding: 24px 28px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.economics-assumptions h3 {
+  margin: 0 0 12px;
+  color: #172b4d;
+  font-size: 18px;
+}
+
+.economics-assumptions p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.economics-table-wrapper {
+  margin: 32px 0;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.economics-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.economics-table th,
+.economics-table td {
+  padding: 18px 20px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.economics-table th {
+  background: #f1f5f9;
+  color: #172b4d;
+  font-weight: 700;
+}
+
+.economics-table td {
+  color: #64748b;
+}
+
+.economics-table tr:last-child td {
+  border-bottom: none;
+}
+
+.economics-table td:first-child {
+  color: #172b4d;
+  font-weight: 600;
+}
+  @media (max-width: 760px) {
+    .project-hero,
+    .project-section {
+      padding: 48px 22px;
+    }
+
+    .back-link {
+      margin-bottom: 32px;
+    }
+
+    .project-meta {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+</style>

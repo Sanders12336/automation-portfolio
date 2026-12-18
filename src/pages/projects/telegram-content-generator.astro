@@ -1,0 +1,846 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const technologies = [
+  "n8n Cloud",
+  "Telegram Bot API",
+  "OpenRouter",
+  "NVIDIA Nemotron",
+  "OpenAI Images API (V1)",
+  "Pollinations API (V2)",
+  "OpenAI Photo Analysis (V2)",
+];
+
+---
+
+<Layout>
+  <main>
+    <section class="project-hero">
+      <a href="/#projects" class="back-link">← Back to Projects</a>
+
+      <p class="eyebrow">AI & CONTENT AUTOMATION</p>
+
+      <h1>AI-Powered Social Media Content Generator</h1>
+
+      <p class="project-intro">
+        An AI-powered Telegram bot that simplifies social media content
+        creation for Instagram and Facebook. It generates images and
+        publication text from short descriptions or uploaded photos,
+        supports AI-assisted editing and regeneration, and provides a
+        preview before publishing content to a Telegram channel.
+      </p>
+
+      <div class="project-meta">
+        <span>Project Type: AI & Content Automation</span>
+        <span>Status: Working</span>
+        <span>Interface: Telegram Bot</span>
+      </div>
+
+      <div class="technology-list">
+        {technologies.map((technology) => (
+          <span>{technology}</span>
+        ))}
+      </div>
+    </section>
+
+    <section class="project-section">
+      <p class="eyebrow">01 · BUSINESS CHALLENGE</p>
+      <h2>The Challenge</h2>
+
+      <p>
+        Creating social media content manually involves several separate
+        tasks: developing an idea, preparing a visual, writing a caption,
+        editing the text and adjusting the image for different platforms.
+      </p>
+
+      <p>
+        Small businesses, freelancers and content creators often need to
+        complete these tasks quickly, sometimes using several applications
+        and tools.
+      </p>
+
+      <p>
+        The goal was to build a single Telegram-based solution that
+        streamlines the content creation process and reduces the number
+        of manual steps required to prepare a social media publication.
+      </p>
+    </section>
+<section class="project-section">
+  <p class="eyebrow">02 · SOLUTION</p>
+  <h2>The Solution</h2>
+
+  <p>
+    The project evolved through two versions, expanding from a basic
+    image-generation tool into a Telegram-based AI content assistant.
+  </p>
+
+  <h3>Version 1 — Basic Image Generator</h3>
+
+  <p>
+    The first version allowed users to generate images for Instagram
+    and Facebook directly from Telegram. Users entered a short description
+    and received an image in the appropriate format using OpenAI Image Generation.
+  </p>
+
+  <h3>Version 2 — Content Assistant</h3>
+
+  <p>
+    The second version expanded the workflow by combining AI-generated
+    visuals with social media text creation and editing in one interface.
+    Users can select a platform, describe an idea and receive an image
+    together with a publication-ready text.
+  </p>
+
+  <p>
+    The bot also supports generating publication text based on a
+    user-uploaded photo, with optional additional instructions.
+    This functionality was tested with sample inputs.
+  </p>
+
+  <p>
+    Users can refine the result through interactive menus: adjust the
+    image style, colors or background, and edit the text by changing
+    its length or tone, or adding emojis and hashtags.
+  </p>
+
+  <p>
+    Before publishing, users receive a preview. Final publishing to the
+    configured Telegram channel is available only to an authorized
+    administrator.
+  </p>
+</section>
+
+    <section class="project-section">
+  <p class="eyebrow">03 · SYSTEM ARCHITECTURE</p>
+  <h2>System Architecture</h2>
+
+  <p>
+    The solution uses n8n as the central automation platform,
+    coordinating Telegram interactions, AI text processing,
+    image generation and content delivery. The architecture
+    evolved as the project expanded from Version 1 to Version 2.
+  </p>
+
+  <div class="architecture-list">
+    <div>
+      <h3>User Interface</h3>
+      <p>
+        Telegram Bot API — receives user messages, platform commands,
+        uploaded photos and interactive button callbacks.
+      </p>
+    </div>
+
+    <div>
+      <h3>Automation Layer</h3>
+      <p>
+        n8n Cloud — handles command recognition, routing, workflow
+        execution, draft management, editing and publishing logic.
+      </p>
+    </div>
+
+    <div>
+      <h3>AI Text Processing</h3>
+      <p>
+        OpenRouter with NVIDIA Nemotron — generates publication text,
+        image prompts and revised content based on user instructions.
+      </p>
+    </div>
+
+    <div>
+      <h3>Image Generation</h3>
+      <p>
+        Version 1: OpenAI Images API.
+        Version 2: Pollinations API — generates images from AI-composed
+        prompts in platform-specific formats.
+      </p>
+    </div>
+
+    <div>
+      <h3>Photo Analysis</h3>
+      <p>
+        OpenAI — used in Version 2 to analyze user-uploaded photos
+        and support the generation of relevant publication text.
+      </p>
+    </div>
+
+    <div>
+      <h3>Draft Management & Delivery</h3>
+      <p>
+        n8n workflow static data — temporarily stores drafts and
+        pending requests. Telegram delivers previews, supports editing
+        interactions and publishes approved content to a configured channel.
+      </p>
+    </div>
+  </div>
+</section>
+
+    <section class="project-section">
+  <p class="eyebrow">04 · WORKFLOW</p>
+  <h2>How It Works</h2>
+
+  <div class="workflow-list">
+    <div class="workflow-step">
+      <span>01</span>
+      <div>
+        <h3>Message Reception & Command Detection</h3>
+        <p>
+          Telegram Trigger receives messages and button interactions.
+          The workflow identifies commands such as Start, Help,
+          Instagram and Facebook, including supported aliases.
+          If a platform command is sent without a description,
+          the bot asks the user to provide one in a separate message.
+        </p>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <span>02</span>
+      <div>
+        <h3>Platform Selection & Input Processing</h3>
+        <p>
+          The user selects Instagram or Facebook and provides a
+          description or uploads a photo. The workflow identifies
+          the requested operation and prepares the input for AI processing.
+        </p>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <span>03</span>
+      <div>
+        <h3>AI Content Composition</h3>
+        <p>
+          OpenRouter with NVIDIA Nemotron generates an image prompt
+          and publication text based on the user's input, selected
+          platform and detected language.
+        </p>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <span>04</span>
+      <div>
+        <h3>Image Generation</h3>
+        <p>
+          Version 1 used OpenAI Images API to generate images.
+          Version 2 uses Pollinations API with AI-composed prompts
+          and platform-specific dimensions: 1080 × 1080 for Instagram
+          and 1200 × 630 for Facebook.
+        </p>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <span>05</span>
+      <div>
+        <h3>Photo Analysis & Content Editing</h3>
+        <p>
+          Version 2 also supports generating publication text based
+          on user-uploaded photos using OpenAI photo analysis.
+          Users can refine text length and tone, add emojis and hashtags,
+          or request changes to image style, colors and background.
+        </p>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <span>06</span>
+      <div>
+        <h3>Preview & Administrator Approval</h3>
+        <p>
+          The bot sends a content preview to Telegram with interactive
+          editing and publishing options. Publishing requires an explicit
+          button action and administrator authorization. Approved content
+          is sent to the configured Telegram channel.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+   <section class="project-section">
+  <p class="eyebrow">05 · AI CONTENT GENERATION</p>
+  <h2>AI-Powered Content Creation</h2>
+
+  <p>
+    The AI component combines text generation, image prompt composition,
+    content refinement and photo analysis to help users prepare social
+    media content directly in Telegram.
+  </p>
+
+  <div class="architecture-list">
+    <div>
+      <h3>Image Prompt Composition</h3>
+      <p>
+        NVIDIA Nemotron, accessed through OpenRouter, transforms
+        a short user description or editing instruction into an
+        English image-generation prompt.
+      </p>
+    </div>
+
+    <div>
+      <h3>Publication Text Generation</h3>
+      <p>
+        The model creates publication text in the user's language,
+        taking the selected platform and content idea into account.
+      </p>
+    </div>
+
+    <div>
+      <h3>Photo-Based Content Creation</h3>
+      <p>
+        OpenAI photo analysis supports the creation of publication
+        text based on user-uploaded photos. Users can also provide
+        additional instructions to guide the result.
+      </p>
+    </div>
+
+    <div>
+      <h3>Text Refinement</h3>
+      <p>
+        Users can request shorter or longer text, a different tone,
+        emojis, hashtags or a custom modification.
+      </p>
+    </div>
+
+    <div>
+      <h3>Image Refinement</h3>
+      <p>
+        Users can request changes to image style, colors, background
+        or other visual elements. The updated prompt is then used
+        to generate a new image.
+      </p>
+    </div>
+  </div>
+
+  <p>
+    The workflow supports multilingual interaction in Russian,
+    Ukrainian and English. The response language is determined
+    using Telegram language settings and message content.
+  </p>
+
+  <p>
+    AI text generation and refinement are implemented through
+    an OpenRouter-connected LLM Chain.
+  </p>
+</section>
+<section class="project-section">
+  <p class="eyebrow">06 · PROJECT GALLERY</p>
+  <h2>Content Generation Examples</h2>
+
+  <p>
+    Examples of AI-generated visuals and Telegram interactions
+    demonstrating the content creation, editing and photo-based
+    generation capabilities of the bot.
+  </p>
+
+  <div class="gallery-grid">
+
+    <figure>
+      <img
+        src="/images/projects/telegram-content-generator/mouse-example.webp"
+        alt="A fluffy reddish-brown mouse in a blue vest admiring a giant piece of cheese in a supermarket, rendered in 3D animation style."
+        loading="lazy"
+      />
+      <figcaption>AI-Generated Social Media Visual — Larisa and the Giant Cheese</figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="/images/projects/telegram-content-generator/example-05.webp"
+        alt="A fluffy grey-beige rat wearing a yellow vest and holding a piece of cheese with a red sale tag in a supermarket cheese department."
+        loading="lazy"
+      />
+      <figcaption>AI-Generated Social Media Visual — Larisa the Discount-Loving Rat</figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="/images/projects/telegram-content-generator/example-04.webp"
+        alt="A smiling purple and pink striped Cheshire Cat holding a sausage in a supermarket, with Telegram image, text and publish controls below."
+        loading="lazy"
+      />
+      <figcaption>AI Content Assistant — Cheshire Cat Post Preview in Telegram</figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="/images/projects/telegram-content-generator/example-03.webp"
+        alt="A smiling purple and pink striped Cheshire Cat holding a sausage in a supermarket meat department, rendered in 3D animation style."
+        loading="lazy"
+      />
+      <figcaption>AI-Generated Social Media Visual — Cheshire Cat in a Supermarket</figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="/images/projects/telegram-content-generator/telegram-example-01.webp"
+        alt="Telegram chat showing the bot welcome message, Start and Help buttons, and a user's Instagram content generation request."
+        loading="lazy"
+      />
+      <figcaption>Telegram Bot Interaction — Welcome Message and Content Request</figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="/images/projects/telegram-content-generator/telegram-example-02.webp"
+        alt="Telegram chat showing a generated post, text editing options and a user's custom request to rewrite the post as a joke."
+        loading="lazy"
+      />
+      <figcaption>Interactive Content Editing — Custom Text Refinement</figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="/images/projects/telegram-content-generator/telegram-example-03.webp"
+        alt="Telegram chat showing Instagram and Facebook selection buttons, instructions for submitting content and a user-uploaded fishing photo."
+        loading="lazy"
+      />
+      <figcaption>Photo-Based Content Creation — Platform Selection and Photo Upload</figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="/images/projects/telegram-content-generator/fishing-example.webp"
+        alt="Telegram message showing a fishing photo preview and an AI-generated social media post about spending time outdoors with friends."
+        loading="lazy"
+      />
+      <figcaption>Photo-Based Content Generation — Fishing Post with AI-Written Caption</figcaption>
+    </figure>
+
+  </div>
+</section>
+   <section class="project-section">
+  <p class="eyebrow">07 · RESULTS & BUSINESS IMPACT</p>
+  <h2>Business Impact</h2>
+
+  <p>
+    The project demonstrates how AI and workflow automation can simplify
+    social media content preparation by bringing image generation,
+    text creation, editing and publishing into one Telegram interface.
+  </p>
+
+  <div class="impact-list">
+    <div>
+      <h3>Centralized Content Creation</h3>
+      <p>
+        Users can generate images and publication text, refine the results
+        and prepare content for publishing without switching between
+        multiple applications.
+      </p>
+    </div>
+
+    <div>
+      <h3>Flexible Content Editing</h3>
+      <p>
+        Interactive editing options allow users to refine generated
+        text and visuals before publishing, reducing the need to
+        recreate content from scratch.
+      </p>
+    </div>
+
+    <div>
+      <h3>Platform-Specific Content</h3>
+      <p>
+        The workflow automatically prepares images in the appropriate
+        dimensions for Instagram and Facebook, simplifying visual
+        content preparation for different platforms.
+      </p>
+    </div>
+
+    <div>
+      <h3>Cost Optimization</h3>
+      <p>
+        The transition from OpenAI Image Generation in Version 1
+        to Pollinations API in Version 2 demonstrates an alternative
+        approach to image generation with a focus on reducing
+        operating costs.
+      </p>
+    </div>
+
+    <div>
+      <h3>Controlled Publishing</h3>
+      <p>
+        Administrator authorization and explicit approval help prevent
+        unauthorized publication to the configured Telegram channel.
+      </p>
+    </div>
+  </div>
+
+  <p class="impact-note">
+    Note: The workflow has been tested with sample requests.
+    Quantitative performance improvements, average generation time,
+    operating cost savings and financial impact have not yet been measured.
+    The bot publishes to Telegram channels; direct Instagram and Facebook
+    publishing is not implemented.
+  </p>
+</section>
+
+    <section class="project-section">
+  <p class="eyebrow">08 · LIMITATIONS & FUTURE IMPROVEMENTS</p>
+  <h2>Next Steps</h2>
+
+  <p>
+    The current implementation provides a functional foundation for
+    further development. The next improvements focus on data reliability,
+    access control, scalability and integration capabilities.
+  </p>
+
+  <div class="next-steps-list">
+    <div>
+      <h3>Persistent Data Storage</h3>
+      <p>
+        Replace temporary n8n workflow static data with a dedicated
+        database or n8n Data Tables to improve draft persistence,
+        recovery and state management.
+      </p>
+    </div>
+
+    <div>
+      <h3>Direct Social Media Publishing</h3>
+      <p>
+        Explore Instagram and Facebook API integrations to enable
+        direct publication to social media accounts instead of
+        using Telegram as the final publishing destination.
+      </p>
+    </div>
+
+    <div>
+      <h3>User Access Management</h3>
+      <p>
+        Introduce configurable user roles, access permissions
+        and usage limits. Currently, image and text generation
+        are not restricted to specific users, while publishing
+        is limited to an authorized administrator.
+      </p>
+    </div>
+
+    <div>
+      <h3>Error Handling & Reliability</h3>
+      <p>
+        Expand error monitoring and recovery mechanisms for AI requests,
+        image generation and Telegram delivery. Improve user notifications
+        when operations fail.
+      </p>
+    </div>
+
+    <div>
+      <h3>Performance & Cost Optimization</h3>
+      <p>
+        Measure image generation time, evaluate API costs and compare
+        alternative AI models and image-generation services to identify
+        the most efficient configuration.
+      </p>
+    </div>
+
+    <div>
+      <h3>Scalability</h3>
+      <p>
+        Improve concurrent user handling and introduce more robust
+        session management to support multiple users and simultaneous
+        content-generation requests.
+      </p>
+    </div>
+  </div>
+</section>
+  </main>
+</Layout>
+
+<style>
+  main {
+    color: #172b4d;
+  }
+
+  .project-hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 48px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 850px;
+    margin: 20px 0;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+  }
+
+  .project-intro {
+    max-width: 800px;
+    color: #64748b;
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 28px;
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  .technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .technology-list span {
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #334e9a;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .project-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 32px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .project-section > p:not(.eyebrow) {
+    max-width: 850px;
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  h2 {
+    margin: 12px 0 24px;
+    font-size: clamp(36px, 4vw, 42px);
+    line-height: 1.2;
+  }
+
+  .architecture-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin-top: 32px;
+  }
+
+  .architecture-list > div {
+    padding: 24px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .architecture-list h3 {
+    margin: 0 0 12px;
+    color: #2563eb;
+    font-size: 19px;
+  }
+
+  .architecture-list p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .workflow-list {
+    max-width: 900px;
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .workflow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 22px 24px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+
+  .workflow-step > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #eef2ff;
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .workflow-step h3 {
+    margin: 0 0 8px;
+    color: #172b4d;
+    font-size: 18px;
+  }
+
+  .workflow-step p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .impact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin-top: 32px;
+  }
+
+  .impact-list > div {
+    padding: 24px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .impact-list h3 {
+    margin: 0 0 12px;
+    color: #2563eb;
+    font-size: 19px;
+  }
+
+  .impact-list p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .impact-note {
+    max-width: 850px;
+    margin-top: 28px;
+    padding: 16px 20px;
+    border-left: 3px solid #2563eb;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .next-steps-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin-top: 32px;
+  }
+
+  .next-steps-list > div {
+    padding: 24px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .next-steps-list h3 {
+    margin: 0 0 12px;
+    color: #2563eb;
+    font-size: 19px;
+  }
+
+  .next-steps-list p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 760px) {
+    .project-hero {
+      padding: 48px 22px;
+    }
+
+    .back-link {
+      margin-bottom: 32px;
+    }
+
+    .project-meta {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-section {
+      padding: 48px 22px;
+    }
+
+    .architecture-list,
+    .impact-list,
+    .next-steps-list {
+      grid-template-columns: 1fr;
+    }
+
+    .workflow-step {
+      gap: 14px;
+      padding: 18px;
+    }
+  }
+  /* Project Gallery */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.gallery-grid figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(20, 40, 70, 0.06);
+}
+
+.gallery-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.gallery-grid figcaption {
+  padding: 16px;
+  color: #263b55;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+</style>

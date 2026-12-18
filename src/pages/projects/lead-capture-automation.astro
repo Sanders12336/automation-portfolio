@@ -1,0 +1,503 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const technologies = [
+  "n8n",
+  "Wix",
+  "Zoho CRM",
+  "Google Sheets",
+  "Gmail",
+  "Telegram",
+];
+---
+
+<Layout>
+  <main>
+    <section class="project-hero">
+      <a href="/#projects" class="back-link">← Back to Projects</a>
+
+      <p class="eyebrow">BUSINESS PROCESS AUTOMATION</p>
+
+      <h1>Landing Page Lead Capture & CRM Automation</h1>
+
+      <p class="project-intro">
+        An automated lead management system that processes website inquiries,
+        validates contact data, manages CRM records and keeps managers informed
+        through automated notifications.
+      </p>
+
+      <div class="project-meta">
+        <span>Project Type: Business Process Automation</span>
+        <span>Status: Completed</span>
+        <span>Source: Wix Landing Page</span>
+      </div>
+
+      <div class="technology-list">
+        {technologies.map((technology) => (
+          <span>{technology}</span>
+        ))}
+      </div>
+    </section>
+    <section class="project-section">
+  <p class="eyebrow">01 · BUSINESS CHALLENGE</p>
+  <h2>The Challenge</h2>
+
+  <p>
+    Website inquiries are an important source of new customers, but
+    processing them manually can create delays, duplicate records and
+    inconsistent data across business systems.
+  </p>
+
+  <p>
+    Without a unified process, managers need to spend additional time
+    checking submissions, updating CRM records and responding to
+    potential customers.
+  </p>
+
+  <p>
+    The goal was to create an automated workflow that connects the
+    landing page with CRM and communication tools, ensuring that
+    every valid inquiry is processed consistently.
+  </p>
+</section>
+<section class="project-section">
+  <p class="eyebrow">02 · SOLUTION</p>
+  <h2>The Solution</h2>
+
+  <p>
+    An automated lead management workflow built with n8n connects the
+    Wix landing page to Zoho CRM, Google Sheets and communication tools.
+  </p>
+
+  <p>
+    Each incoming inquiry is validated, normalized and checked for
+    duplicates before being processed. The workflow identifies existing
+    contacts or leads in Zoho CRM and updates their records, or creates
+    a new lead when no matching record is found.
+  </p>
+
+  <p>
+    Managers receive Telegram notifications about new inquiries and
+    processing issues. Customers with valid email addresses receive
+    an automated confirmation email, while submissions with missing
+    or invalid email addresses are flagged for manual follow-up.
+  </p>
+</section>
+<section class="project-section">
+  <p class="eyebrow">03 · SYSTEM ARCHITECTURE</p>
+  <h2>System Architecture</h2>
+
+  <p>
+    The solution uses n8n as the central automation platform,
+    connecting the landing page, CRM, data storage and communication services.
+  </p>
+
+  <div class="architecture-list">
+    <div>
+      <h3>Lead Source</h3>
+      <p>Wix Landing Page — collects customer inquiries through a website form.</p>
+    </div>
+
+    <div>
+      <h3>Automation Layer</h3>
+      <p>n8n — receives submissions, validates data, checks duplicates and controls the workflow.</p>
+    </div>
+
+    <div>
+      <h3>CRM & Data Storage</h3>
+      <p>Zoho CRM — manages contacts and leads. Google Sheets — stores incoming submissions.</p>
+    </div>
+
+    <div>
+      <h3>Communication</h3>
+      <p>Gmail — sends customer confirmations. Telegram — notifies managers about inquiries and processing issues.</p>
+    </div>
+  </div>
+</section>
+<section class="project-section">
+  <p class="eyebrow">04 · WORKFLOW</p>
+  <h2>How It Works</h2>
+
+  <div class="workflow-list">
+    <div class="workflow-step">
+      <span>01</span>
+      <div>
+        <h3>Form Submission</h3>
+        <p>A customer submits an inquiry through the Wix landing page.</p>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <span>02</span>
+      <div>
+        <h3>Data Validation</h3>
+        <p>n8n normalizes contact details and validates the customer's name and phone number.</p>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <span>03</span>
+      <div>
+        <h3>Duplicate Check</h3>
+        <p>The workflow checks Google Sheets for an existing submission with the same phone number.</p>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <span>04</span>
+      <div>
+        <h3>CRM Processing</h3>
+        <p>Zoho CRM is checked for existing contacts and leads. Matching records are updated; otherwise, a new lead is created.</p>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <span>05</span>
+      <div>
+        <h3>Notifications & Customer Reply</h3>
+        <p>Managers receive Telegram notifications. Customers with valid email addresses receive an automated Gmail response.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="project-section">
+  <p class="eyebrow">05 · RESULTS & BUSINESS IMPACT</p>
+  <h2>Business Impact</h2>
+
+  <p>
+    The automated workflow creates a consistent process for handling
+    incoming customer inquiries, reducing the need for manual data entry
+    and routine coordination.
+  </p>
+
+  <div class="impact-list">
+    <div>
+      <h3>Automated Data Processing</h3>
+      <p>Customer information is normalized and validated before entering the CRM process.</p>
+    </div>
+
+    <div>
+      <h3>Improved Data Consistency</h3>
+      <p>Duplicate checks and CRM record matching help reduce repeated and inconsistent entries.</p>
+    </div>
+
+    <div>
+      <h3>Faster Manager Awareness</h3>
+      <p>Telegram notifications keep managers informed about incoming inquiries and processing issues.</p>
+    </div>
+
+    <div>
+      <h3>Automated Customer Communication</h3>
+      <p>Customers with valid email addresses receive an automatic response without requiring manual intervention.</p>
+    </div>
+  </div>
+
+  <p class="impact-note">
+    Note: These are functional outcomes of the implemented workflow.
+    Quantitative performance and financial impact have not yet been measured.
+  </p>
+</section>
+<section class="project-section">
+  <p class="eyebrow">06 · NEXT STEPS</p>
+  <h2>Future Improvements</h2>
+
+  <p>
+    The current implementation provides a foundation for further
+    development and expansion of the lead management process.
+  </p>
+
+  <div class="next-steps-list">
+    <div>
+      <h3>Additional Lead Sources</h3>
+      <p>Extend the workflow to process inquiries from other website forms and communication channels.</p>
+    </div>
+
+    <div>
+      <h3>Advanced Lead Qualification</h3>
+      <p>Introduce AI-based lead classification and prioritization to help managers focus on the most relevant inquiries.</p>
+    </div>
+
+    <div>
+      <h3>Analytics & Reporting</h3>
+      <p>Build dashboards to track lead volume, conversion rates, processing errors and CRM activity.</p>
+    </div>
+
+    <div>
+      <h3>Performance Monitoring</h3>
+      <p>Improve workflow monitoring, error tracking and operational reporting.</p>
+    </div>
+  </div>
+</section>
+  </main>
+</Layout>
+<style>
+  main {
+    color: #172b4d;
+  }
+
+  .project-hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 48px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 850px;
+    margin: 20px 0;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+  }
+
+  .project-intro {
+    max-width: 800px;
+    color: #64748b;
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 28px;
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  .technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .technology-list span {
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #334e9a;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 760px) {
+    .project-hero {
+      padding: 48px 22px;
+    }
+
+    .back-link {
+      margin-bottom: 32px;
+    }
+
+    .project-meta {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+  .project-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 32px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.project-section > p:not(.eyebrow) {
+  max-width: 850px;
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+h2 {
+  margin: 12px 0 24px;
+  font-size: clamp(36px, 4vw, 42px);
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  .project-section {
+    padding: 48px 22px;
+  }
+}
+.architecture-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin-top: 32px;
+}
+
+.architecture-list > div {
+  padding: 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.architecture-list h3 {
+  margin: 0 0 12px;
+  color: #2563eb;
+  font-size: 19px;
+}
+
+.architecture-list p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .architecture-list {
+    grid-template-columns: 1fr;
+  }
+}
+.workflow-list {
+  max-width: 900px;
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.workflow-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 22px 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.workflow-step > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.workflow-step h3 {
+  margin: 0 0 8px;
+  color: #172b4d;
+  font-size: 18px;
+}
+
+.workflow-step p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .workflow-step {
+    gap: 14px;
+    padding: 18px;
+  }
+}
+.impact-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin-top: 32px;
+}
+
+.impact-list > div {
+  padding: 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.impact-list h3 {
+  margin: 0 0 12px;
+  color: #2563eb;
+  font-size: 19px;
+}
+
+.impact-list p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.impact-note {
+  max-width: 850px;
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-left: 3px solid #2563eb;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .impact-list {
+    grid-template-columns: 1fr;
+  }
+}
+.next-steps-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin-top: 32px;
+}
+
+.next-steps-list > div {
+  padding: 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.next-steps-list h3 {
+  margin: 0 0 12px;
+  color: #2563eb;
+  font-size: 19px;
+}
+
+.next-steps-list p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .next-steps-list {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
