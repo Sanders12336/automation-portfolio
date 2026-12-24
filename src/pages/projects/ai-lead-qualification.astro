@@ -147,11 +147,53 @@ const technologies = [
             and confirmation messages to customers.
           </p>
         </div>
+      
+      </div>
+    </section>
+
+    <section class="project-section evidence-section">
+      <p class="eyebrow">04 · IMPLEMENTATION EVIDENCE</p>
+      <h2>From Workflow to Real Interaction</h2>
+
+      <p>
+        The screenshots below demonstrate the implemented automation
+        workflow, the customer interaction through Telegram and the
+        notification sent to the manager after a Hot lead is identified.
+      </p>
+
+      <figure class="evidence-image workflow-image">
+        <img
+          src="/images/projects-lead-qualification/workflow.png"
+          alt="n8n lead qualification automation workflow"
+          loading="lazy"
+        />
+        <figcaption>n8n workflow — lead qualification automation logic</figcaption>
+      </figure>
+
+      <div class="evidence-grid">
+        <figure class="evidence-image dialog-image">
+          <img
+            src="/images/projects-lead-qualification/telegram-dialog.png"
+            alt="Telegram bot guided conversation with a customer"
+            loading="lazy"
+          />
+          <figcaption>Telegram bot — five-step customer intake conversation</figcaption>
+        </figure>
+
+        <figure class="evidence-image notification-image">
+          <img
+            src="/images/projects-lead-qualification/hot-lead-notification.png"
+            alt="Telegram notification about a qualified Hot lead"
+            loading="lazy"
+          />
+          <figcaption>Manager notification — Hot lead details</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="project-section">
-      <p class="eyebrow">04 · WORKFLOW</p>
+      <p class="eyebrow">05 · WORKFLOW</p>
+
       <h2>How It Works</h2>
 
       <div class="workflow-list">
@@ -619,6 +661,55 @@ const technologies = [
     line-height: 1.7;
   }
 
+  .evidence-section > p:not(.eyebrow) {
+    max-width: 850px;
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .evidence-image {
+    margin: 32px 0 0;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .evidence-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .evidence-image figcaption {
+    margin-top: 12px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .workflow-image {
+    max-width: 1050px;
+  }
+
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .dialog-image img {
+    max-width: 100%;
+  }
+
+  .notification-image img {
+    max-width: 100%;
+  }
+
   @media (max-width: 760px) {
     .project-hero {
       padding: 48px 22px;
@@ -641,6 +732,13 @@ const technologies = [
     .impact-list,
     .next-steps-list {
       grid-template-columns: 1fr;
+    }
+    .evidence-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .evidence-image {
+      padding: 10px;
     }
 
     .workflow-step {
