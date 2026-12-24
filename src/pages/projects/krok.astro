@@ -1,0 +1,1194 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+
+const technologies = [
+  "Wix",
+  "n8n",
+  "OpenAI API",
+  "OpenRouter",
+  "Zoho CRM",
+  "Google Sheets",
+  "Gmail",
+  "Telegram",
+  "Klaviyo API",
+];
+
+const workflowSteps = [
+  {
+    number: "01",
+    title: "Webhook Intake and Data Validation",
+    description:
+      "The workflow receives form submissions from the Wix landing page through an n8n webhook. Incoming data is parsed, normalized and validated. The workflow extracts customer details, product model, shoe size and additional comments. Ukrainian phone numbers are normalized to the +380 format.",
+  },
+  {
+    number: "02",
+    title: "Duplicate Detection",
+    description:
+      "The workflow checks Google Sheets for previous submissions using the normalized phone number. Potential duplicates are flagged and included in manager notifications. Duplicate detection does not block further processing.",
+  },
+  {
+    number: "03",
+    title: "AI Lead Qualification",
+    description:
+      "An OpenAI-powered Information Extractor evaluates the customer's request and returns a structured qualification result: lead score, reason and recommended next step.",
+  },
+  {
+    number: "04",
+    title: "Lead Classification Logic",
+    description:
+      "A Switch node routes the lead according to its AI-generated classification: Hot, Warm or Cold. An additional fallback route handles unexpected classification values.",
+  },
+  {
+    number: "05",
+    title: "CRM Processing and Data Storage",
+    description:
+      "The workflow checks Zoho CRM for an existing contact by email or phone. Existing contacts are updated with the new request. If no contact is found, the workflow checks existing leads and updates or creates a lead accordingly. Submission and qualification data are also stored in Google Sheets.",
+  },
+  {
+    number: "06",
+    title: "Manager Notifications and Customer Email",
+    description:
+      "Telegram notifications provide the manager with submission details, duplicate information, CRM processing results and AI qualification data. Hot leads receive an additional urgent notification. Customers with a valid email address receive an automated Gmail response; otherwise, the manager is notified.",
+  },
+  {
+    number: "07",
+    title: "Klaviyo Integration and Automated Segmentation",
+    description:
+      "The workflow creates or updates a Klaviyo profile and adds it to the corresponding Hot, Warm or Cold list. Customer details and qualification information are transferred through the Klaviyo API.",
+  },
+];
+---
+
+<Layout
+  title="Krok — AI Lead Qualification & Email Segmentation Funnel"
+  description="An n8n automation case study combining AI lead qualification, CRM processing, Klaviyo segmentation and manager reporting."
+>
+  <main class="project-page">
+    <header class="project-hero">
+      <a class="back-link" href="/">← Back to Projects</a>
+
+      <div class="hero-top">
+        <div>
+          <span class="project-category">AI & Business Process Automation</span>
+          <h1>Krok — AI Lead Qualification & Email Segmentation Funnel</h1>
+          <p class="hero-description">
+            An integrated automation system that qualifies incoming leads using AI,
+            synchronizes customer data across business systems and creates targeted
+            email segments.
+          </p>
+        </div>
+
+        <span class="status">Functional Prototype</span>
+      </div>
+
+      <div class="tech-list">
+        {technologies.map((technology) => (
+          <span class="tech-tag">{technology}</span>
+        ))}
+      </div>
+
+      <div class="project-meta">
+        <div>
+          <span class="meta-label">Project type</span>
+          <strong>AI-powered Lead Management</strong>
+        </div>
+        <div>
+          <span class="meta-label">Lead source</span>
+          <strong>Wix Landing Page</strong>
+        </div>
+        <div>
+          <span class="meta-label">Automation platform</span>
+          <strong>n8n</strong>
+        </div>
+      </div>
+
+      <p class="project-context">
+        <strong>Project context:</strong> Krok is a fictional Ukrainian footwear brand
+        created for this automation case study. The project demonstrates how AI and
+        workflow automation can improve lead management and customer communication.
+      </p>
+    </header>
+
+    <section class="project-section">
+      <h2>1. Business Challenge</h2>
+      <p>
+        The fictional footwear brand receives customer inquiries through a Wix
+        landing page. Before automation, every request required manual review and
+        follow-up by a manager.
+      </p>
+      <p>The main operational challenges were:</p>
+      <ul class="content-list">
+        <li>All incoming requests were treated with the same priority, regardless of purchase intent.</li>
+        <li>Potentially valuable leads could wait alongside general product inquiries.</li>
+        <li>Customer information had to be transferred manually between business systems.</li>
+        <li>There was no automated lead segmentation for targeted email communication.</li>
+        <li>Managers lacked a consolidated daily overview of lead status and volume.</li>
+      </ul>
+    </section>
+
+    <section class="project-section">
+      <h2>2. System Architecture</h2>
+      <p>
+        The solution consists of three interconnected automation workflows.
+        Each workflow handles a separate part of the lead management process.
+      </p>
+
+      <div class="architecture-grid">
+        <article class="architecture-card">
+          <span class="architecture-number">Workflow 1</span>
+          <h3>Real-time Lead Processing</h3>
+          <p>
+            Receives landing page submissions, validates data, qualifies leads
+            using AI, updates CRM records, sends notifications and assigns
+            customers to Klaviyo segments.
+          </p>
+          <span class="architecture-flow">
+            Wix → n8n → AI → CRM → Notifications → Klaviyo
+          </span>
+        </article>
+
+        <article class="architecture-card">
+          <span class="architecture-number">Workflow 2</span>
+          <h3>CRM to Klaviyo Synchronization</h3>
+          <p>
+            Periodically retrieves existing Zoho CRM contacts and adds contacts
+            with email addresses to Klaviyo, helping synchronize the customer
+            database with email marketing.
+          </p>
+          <span class="architecture-flow">
+            Schedule → Zoho CRM → n8n → Klaviyo
+          </span>
+        </article>
+
+        <article class="architecture-card">
+          <span class="architecture-number">Workflow 3</span>
+          <h3>Daily Manager Report</h3>
+          <p>
+            Retrieves lead data from Zoho CRM, groups records by lead status,
+            generates a concise AI-assisted summary and sends it to the manager
+            through Telegram.
+          </p>
+          <span class="architecture-flow">
+            Schedule → Zoho CRM → Aggregation → LLM → Telegram
+          </span>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>3. Workflow 1 — Real-time Lead Processing</h2>
+      <p>
+        The main workflow connects the landing page with AI qualification,
+        CRM processing, customer communication and email segmentation.
+      </p>
+
+      <figure class="screenshot screenshot-wide">
+        <img
+          src="/images/projects-krok/lead-processing-workflow.png"
+          alt="Main n8n workflow for real-time lead processing"
+          loading="lazy"
+        />
+        <figcaption>
+          Main n8n workflow: from incoming form submission to CRM processing
+          and customer segmentation.
+        </figcaption>
+      </figure>
+
+      <div class="workflow-list">
+        {workflowSteps.map((step) => (
+          <article class="workflow-step">
+            <span class="step-number">{step.number}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>4. AI Lead Qualification</h2>
+      <p>
+        The AI component evaluates the content of each customer inquiry and
+        classifies the lead according to purchase intent. The Information
+        Extractor uses an OpenAI chat model and returns structured output.
+      </p>
+
+      <div class="qualification-grid">
+        <article class="qualification-card hot">
+          <div class="qualification-heading">
+            <span class="classification-dot"></span>
+            <h3>Hot Lead</h3>
+          </div>
+          <p>
+            The customer specifies a product model and size and asks about
+            fitting, availability, delivery, payment or a purchase deadline.
+          </p>
+          <p class="classification-action">
+            Priority follow-up by the manager.
+          </p>
+          <img
+            src="/images/projects-krok/lead-hot.png"
+            alt="Example of a Hot lead qualification result"
+            loading="lazy"
+          />
+        </article>
+
+        <article class="qualification-card warm">
+          <div class="qualification-heading">
+            <span class="classification-dot"></span>
+            <h3>Warm Lead</h3>
+          </div>
+          <p>
+            The customer demonstrates interest in a product or its price
+            but does not provide enough specific purchase details.
+          </p>
+          <p class="classification-action">
+            Further communication and product information.
+          </p>
+          <img
+            src="/images/projects-krok/lead-warm.png"
+            alt="Example of a Warm lead qualification result"
+            loading="lazy"
+          />
+        </article>
+
+        <article class="qualification-card cold">
+          <div class="qualification-heading">
+            <span class="classification-dot"></span>
+            <h3>Cold Lead</h3>
+          </div>
+          <p>
+            The request contains no clear purchase intent, is too generic
+            or appears to be irrelevant or spam.
+          </p>
+          <p class="classification-action">
+            Lower-priority follow-up.
+          </p>
+          <img
+            src="/images/projects-krok/lead-cold.png"
+            alt="Example of a Cold lead qualification result"
+            loading="lazy"
+          />
+        </article>
+      </div>
+
+      <div class="technical-note">
+        <h3>Structured AI output</h3>
+        <p>The Information Extractor returns three fields:</p>
+        <ul class="content-list">
+          <li><strong>score</strong> — Hot, Warm or Cold classification.</li>
+          <li><strong>reason</strong> — a short explanation of the classification.</li>
+          <li><strong>next_step</strong> — a recommended action for the manager.</li>
+        </ul>
+        <p>
+          The prompt also instructs the model to ignore instructions embedded
+          in customer-submitted text.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>5. CRM Integration and Data Management</h2>
+      <p>
+        Zoho CRM is used as the central customer and lead database. The workflow
+        checks for existing records before creating new ones.
+      </p>
+
+      <div class="process-grid">
+        <article class="process-card">
+          <h3>Contact lookup</h3>
+          <p>
+            The workflow searches for an existing contact using the customer's
+            email address or normalized phone number.
+          </p>
+        </article>
+        <article class="process-card">
+          <h3>Existing contact</h3>
+          <p>
+            If a contact is found, the existing record is updated with the
+            new request and AI qualification details.
+          </p>
+        </article>
+        <article class="process-card">
+          <h3>Lead lookup</h3>
+          <p>
+            If no contact is found, the workflow searches existing leads
+            using the same matching criteria.
+          </p>
+        </article>
+        <article class="process-card">
+          <h3>Create or update</h3>
+          <p>
+            An existing lead is updated. If no matching record exists,
+            a new lead is created in Zoho CRM.
+          </p>
+        </article>
+      </div>
+
+      <p>
+        Google Sheets provides an additional record of incoming submissions,
+        including customer information and AI qualification results.
+      </p>
+    </section>
+
+    <section class="project-section">
+      <h2>6. Manager Notifications and Customer Email</h2>
+      <div class="two-column">
+        <article class="info-card">
+          <h3>Telegram notifications</h3>
+          <p>
+            Managers receive structured notifications containing submission
+            details, duplicate status, CRM processing results and AI
+            qualification information.
+          </p>
+          <p>
+            Hot leads trigger an additional urgent notification.
+          </p>
+        </article>
+        <article class="info-card">
+          <h3>Gmail customer response</h3>
+          <p>
+            Customers with a valid email address receive an automated
+            confirmation. If the email address is missing or invalid,
+            the workflow notifies the manager so that follow-up can be
+            handled manually.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>7. Klaviyo Integration and Automated Segmentation</h2>
+      <p>
+        After AI classification, the workflow creates or updates the
+        corresponding Klaviyo profile and adds it to the matching list.
+      </p>
+
+      <div class="segmentation-grid">
+        <div class="segment-item">
+          <span class="segment-label hot-label">Hot</span>
+          <p>Hot leads list</p>
+        </div>
+        <div class="segment-item">
+          <span class="segment-label warm-label">Warm</span>
+          <p>Warm leads list</p>
+        </div>
+        <div class="segment-item">
+          <span class="segment-label cold-label">Cold</span>
+          <p>Cold leads list</p>
+        </div>
+      </div>
+
+      <figure class="screenshot">
+        <img
+          src="/images/projects-krok/klaviyo-segmentation.png"
+          alt="Klaviyo profiles and lead segmentation"
+          loading="lazy"
+        />
+        <figcaption>
+          Klaviyo: customer profiles organized into qualification-based lists.
+        </figcaption>
+      </figure>
+
+      <div class="technical-note">
+        <h3>API integration</h3>
+        <p>
+          Klaviyo integration is implemented through n8n HTTP Request nodes.
+          The workflow first creates or updates a profile and then uses
+          the returned profile identifier to add it to the corresponding list.
+        </p>
+        <p>
+          Profile properties include lead score, qualification reason,
+          recommended next step and available product inquiry details.
+          API authentication is configured through n8n credentials.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>8. Workflow 2 — CRM to Klaviyo Synchronization</h2>
+      <p>
+        This workflow provides a separate synchronization path for existing
+        Zoho CRM contacts. It retrieves contacts from the CRM, filters records
+        with email addresses and transfers them to Klaviyo.
+      </p>
+
+      <figure class="screenshot screenshot-wide">
+        <img
+          src="/images/projects-krok/crm-sync-daily-report.webp"
+          alt="n8n workflows for CRM synchronization and daily reporting"
+          loading="lazy"
+        />
+        <figcaption>
+          CRM synchronization and daily reporting workflows in n8n.
+        </figcaption>
+      </figure>
+
+      <div class="technical-note">
+        <h3>Execution</h3>
+        <p>
+          The synchronization workflow can be started manually and is also
+          configured with a scheduled trigger. It retrieves eligible contacts
+          from Zoho CRM, creates or updates Klaviyo profiles and adds them
+          to the configured list.
+        </p>
+        <p>
+          This provides a way to include existing CRM contacts in the
+          email marketing database, not only newly submitted leads.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>9. Workflow 3 — Daily Manager Report</h2>
+      <p>
+        The reporting workflow retrieves lead records from Zoho CRM and
+        aggregates them by lead status. The resulting figures are passed
+        to an LLM, which prepares a concise natural-language summary.
+      </p>
+
+      <div class="report-flow">
+        <div class="report-step">Zoho CRM<br /><span>Retrieve leads</span></div>
+        <span class="report-arrow">→</span>
+        <div class="report-step">Aggregation<br /><span>Group by status</span></div>
+        <span class="report-arrow">→</span>
+        <div class="report-step">OpenRouter LLM<br /><span>Generate summary</span></div>
+        <span class="report-arrow">→</span>
+        <div class="report-step">Telegram<br /><span>Notify manager</span></div>
+      </div>
+
+      <p>
+        The report includes total lead volume and status distribution,
+        including leads that have not yet been contacted.
+      </p>
+    </section>
+
+    <section class="project-section">
+      <h2>10. Testing and Results</h2>
+      <p>
+        The main workflow was tested using three sample form submissions
+        representing Hot, Warm and Cold leads. Executions were checked in n8n,
+        and the resulting profiles were verified in the corresponding
+        Klaviyo lists.
+      </p>
+
+      <div class="results-grid">
+        <article class="result-card">
+          <strong>3</strong>
+          <span>Test lead scenarios</span>
+        </article>
+        <article class="result-card">
+          <strong>3</strong>
+          <span>Qualification categories tested</span>
+        </article>
+        <article class="result-card">
+          <strong>10–19 sec</strong>
+          <span>Observed execution time per test lead</span>
+        </article>
+        <article class="result-card">
+          <strong>Daily</strong>
+          <span>Automated manager report schedule</span>
+        </article>
+      </div>
+
+      <div class="technical-note">
+        <h3>Observed test results</h3>
+        <ul class="content-list">
+          <li>All three test scenarios were classified into the expected categories.</li>
+          <li>Corresponding profiles appeared in the matching Klaviyo lists.</li>
+          <li>CRM processing and manager notification paths were checked during workflow executions.</li>
+          <li>Observed execution time in n8n was approximately 10–19 seconds per test lead.</li>
+        </ul>
+        <p>
+          These results describe prototype testing, not measured performance
+          under production workloads.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>11. Technical Challenges and Solutions</h2>
+
+      <div class="challenge-list">
+        <article class="challenge-item">
+          <h3>Klaviyo API authentication</h3>
+          <p>
+            API authentication was configured through n8n credentials,
+            keeping the private API key outside the workflow's visible
+            request parameters.
+          </p>
+        </article>
+        <article class="challenge-item">
+          <h3>API response parsing</h3>
+          <p>
+            The workflow required additional response handling because
+            the API response content type and the returned data format
+            did not behave as initially expected.
+          </p>
+        </article>
+        <article class="challenge-item">
+          <h3>Profile identification</h3>
+          <p>
+            The profile identifier returned by the first Klaviyo request
+            had to be correctly passed to the subsequent list-assignment
+            request.
+          </p>
+        </article>
+        <article class="challenge-item">
+          <h3>Multiple business-system branches</h3>
+          <p>
+            The workflow coordinates several independent integrations.
+            Testing focused on checking the execution paths and verifying
+            the resulting records in external systems.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>12. Limitations and Future Improvements</h2>
+      <p>
+        The current implementation is a functional prototype developed for
+        a fictional Ukrainian footwear brand, Krok. It demonstrates an
+        integrated approach to lead qualification, CRM synchronization
+        and email segmentation. The core workflows have been tested with
+        three sample lead submissions but have not yet been validated
+        under production workloads.
+      </p>
+
+      <h3>Current limitations</h3>
+      <ul class="content-list">
+        <li>Testing is limited to three sample lead submissions.</li>
+        <li>Performance and reliability under high-volume workloads have not been evaluated.</li>
+        <li>Duplicate detection flags repeated submissions but does not prevent their further processing.</li>
+        <li>Error handling and recovery mechanisms are not yet comprehensive across all integrations.</li>
+        <li>Business impact and actual time savings have not been measured in a live environment.</li>
+      </ul>
+
+      <h3>Potential next steps</h3>
+      <ul class="content-list">
+        <li>Expand testing with a larger and more diverse set of customer inquiries.</li>
+        <li>Introduce more robust duplicate handling and idempotency controls.</li>
+        <li>Improve centralized error logging, retries and recovery procedures.</li>
+        <li>Validate data synchronization and API behavior under larger workloads.</li>
+        <li>Develop targeted email communication for each lead segment.</li>
+        <li>Measure operational efficiency and business impact using real usage data.</li>
+      </ul>
+    </section>
+
+    <footer class="project-footer">
+      <a href="/">← Back to All Projects</a>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  :global(body) {
+    background: #ffffff;
+  }
+
+  .project-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+    color: #172b4d;
+  }
+
+  .project-hero {
+    padding: 0 0 48px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .back-link,
+  .project-footer a {
+    display: inline-block;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+
+  .back-link:hover,
+  .project-footer a:hover {
+    text-decoration: underline;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .project-category {
+    display: block;
+    margin-bottom: 14px;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 850px;
+    margin: 0;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  .hero-description {
+    max-width: 760px;
+    margin: 20px 0 0;
+    color: #64748b;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .status {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 28px;
+  }
+
+  .tech-tag {
+    padding: 7px 11px;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .project-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 36px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+  }
+
+  .project-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .meta-label {
+    color: #64748b;
+    font-size: 12px;
+  }
+
+  .project-meta strong {
+    font-size: 14px;
+  }
+
+  .project-context {
+    margin: 24px 0 0;
+    padding: 16px 18px;
+    border-left: 3px solid #2563eb;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .project-section {
+    padding: 48px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .project-section h2 {
+    margin: 0 0 20px;
+    font-size: 27px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .project-section h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .project-section > p {
+    max-width: 900px;
+    margin: 0 0 16px;
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .project-section > h3 {
+    margin-top: 28px;
+  }
+
+  .content-list {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding-left: 22px;
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .architecture-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .architecture-card,
+  .process-card,
+  .info-card {
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+  }
+
+  .architecture-number {
+    display: block;
+    margin-bottom: 14px;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .architecture-card p,
+  .process-card p,
+  .info-card p {
+    margin: 0 0 12px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .architecture-flow {
+    display: block;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .screenshot {
+    margin: 28px 0;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+  }
+
+  .screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 7px;
+  }
+
+  .screenshot figcaption {
+    padding: 12px 4px 2px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .workflow-list {
+    display: grid;
+    gap: 0;
+    margin-top: 32px;
+  }
+
+  .workflow-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .workflow-step h3 {
+    margin: 0 0 8px;
+  }
+
+  .workflow-step p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .qualification-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .qualification-card {
+    overflow: hidden;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+
+  .qualification-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .qualification-heading h3 {
+    margin: 0;
+  }
+
+  .classification-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #94a3b8;
+  }
+
+  .hot .classification-dot {
+    background: #dc6b6b;
+  }
+
+  .warm .classification-dot {
+    background: #d69e36;
+  }
+
+  .cold .classification-dot {
+    background: #4d91d8;
+  }
+
+  .qualification-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .qualification-card .classification-action {
+    min-height: 42px;
+    color: #334155;
+    font-weight: 600;
+  }
+
+  .qualification-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+  }
+
+  .technical-note {
+    margin-top: 28px;
+    padding: 22px 24px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    background: #f8fbff;
+  }
+
+  .technical-note p {
+    margin: 8px 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .technical-note .content-list {
+    font-size: 14px;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .two-column {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .segmentation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .segment-item {
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+
+  .segment-item p {
+    margin: 12px 0 0;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .segment-label {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .hot-label {
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+
+  .warm-label {
+    background: #fffbeb;
+    color: #a16207;
+  }
+
+  .cold-label {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .report-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0;
+  }
+
+  .report-step {
+    padding: 18px 10px;
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+    background: #f8fbff;
+    color: #1e40af;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .report-step span {
+    display: inline-block;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .report-arrow {
+    color: #94a3b8;
+    font-size: 20px;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 26px 0;
+  }
+
+  .result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+
+  .result-card strong {
+    color: #2563eb;
+    font-size: 25px;
+    letter-spacing: -0.03em;
+  }
+
+  .result-card span {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .challenge-list {
+    display: grid;
+    gap: 0;
+    margin-top: 20px;
+  }
+
+  .challenge-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .challenge-item p {
+    max-width: 900px;
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .project-footer {
+    padding-top: 36px;
+  }
+
+  .project-footer a {
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .architecture-grid,
+    .qualification-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .results-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .report-flow {
+      grid-template-columns: 1fr;
+    }
+
+    .report-arrow {
+      transform: rotate(90deg);
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .project-page {
+      padding: 28px 20px 56px;
+    }
+
+    .hero-top {
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 34px;
+    }
+
+    .hero-description {
+      font-size: 16px;
+    }
+
+    .project-meta {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .project-section {
+      padding: 36px 0;
+    }
+
+    .project-section h2 {
+      font-size: 23px;
+    }
+
+    .architecture-grid,
+    .qualification-grid,
+    .process-grid,
+    .two-column,
+    .segmentation-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .workflow-step {
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+    }
+
+    .results-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .screenshot {
+      padding: 8px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .project-page {
+      padding-right: 16px;
+      padding-left: 16px;
+    }
+
+    h1 {
+      font-size: 30px;
+    }
+
+    .results-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .result-card {
+      padding: 15px;
+    }
+
+    .result-card strong {
+      font-size: 21px;
+    }
+  }
+</style>
