@@ -1,3 +1,4 @@
+
 ---
 const currentYear = new Date().getFullYear();
 ---
@@ -15,6 +16,20 @@ const currentYear = new Date().getFullYear();
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>Sergey Sidorov | AI Automation Specialist</title>
+
+    <script is:inline>
+      (() => {
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        const systemPrefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)'
+        ).matches;
+
+        const theme =
+          savedTheme || (systemPrefersDark ? 'dark' : 'light');
+
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
   </head>
 
   <body>
@@ -25,11 +40,20 @@ const currentYear = new Date().getFullYear();
         </a>
 
         <nav class="main-nav" aria-label="Main navigation">
-        <a href="/" class="active">Home</a>
-        <a href="/#projects">Projects</a>
-        <a href="/#about">What I Do</a>
-        <a href="/#contact">Contact</a>
-    </nav>
+          <a href="/" class="active">Home</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#about">What I Do</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
       </div>
     </header>
 
@@ -41,23 +65,83 @@ const currentYear = new Date().getFullYear();
 
         <div class="footer-links">
           <a
-        href="https://t.me/serg_ai_autom"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-      Telegram
-      </a>
-
-          <a href="mailto:sanderssergey@gmail.com">
-            Email
+            href="https://t.me/serg_ai_autom"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Telegram
           </a>
+
+          <a href="mailto:sanderssergey@gmail.com">Email</a>
         </div>
       </div>
     </footer>
+
+    <script is:inline>
+      (() => {
+        const themeToggle = document.querySelector('.theme-toggle');
+
+        if (!themeToggle) return;
+
+        function updateThemeButton(theme) {
+          const isDark = theme === 'dark';
+
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+          themeToggle.setAttribute(
+            'aria-label',
+            isDark ? 'Switch to light mode' : 'Switch to dark mode'
+          );
+
+          themeToggle.querySelector('.theme-icon').textContent =
+            isDark ? '☀' : '☾';
+        }
+
+        const currentTheme =
+          document.documentElement.getAttribute('data-theme') || 'light';
+
+        updateThemeButton(currentTheme);
+
+        themeToggle.addEventListener('click', () => {
+          const current =
+            document.documentElement.getAttribute('data-theme') || 'light';
+
+          const next = current === 'dark' ? 'light' : 'dark';
+
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('portfolio-theme', next);
+
+          updateThemeButton(next);
+        });
+      })();
+    </script>
   </body>
 </html>
 
 <style>
+  :global(:root) {
+    color-scheme: light;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f7f9fc;
+    --bg-card: #ffffff;
+    --bg-soft: #f8fafc;
+    --text-primary: #172b4d;
+    --text-secondary: #64748b;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+  }
+
+  :global(html[data-theme="dark"]) {
+    color-scheme: dark;
+    --bg-primary: #111827;
+    --bg-secondary: #1f2937;
+    --bg-card: #1f2937;
+    --bg-soft: #263449;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --accent: #60a5fa;
+    --border: #374151;
+  }
+
   :global(*),
   :global(*::before),
   :global(*::after) {
@@ -76,8 +160,8 @@ const currentYear = new Date().getFullYear();
     max-width: 100%;
     overflow-x: hidden;
     font-family: Arial, Helvetica, sans-serif;
-    background: #ffffff;
-    color: #172b4d;
+    background: var(--bg-primary);
+    color: var(--text-primary);
   }
 
   :global(main) {
@@ -115,8 +199,8 @@ const currentYear = new Date().getFullYear();
     top: 0;
     z-index: 100;
     width: 100%;
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid #e2e8f0;
+    background: color-mix(in srgb, var(--bg-primary) 96%, transparent);
+    border-bottom: 1px solid var(--border);
     backdrop-filter: blur(12px);
   }
 
@@ -132,7 +216,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .logo {
-    color: #172b4d;
+    color: var(--text-primary);
     font-size: 16px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -141,7 +225,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .logo span {
-    color: #2563eb;
+    color: var(--accent);
   }
 
   .main-nav {
@@ -151,7 +235,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .main-nav a {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
@@ -160,14 +244,41 @@ const currentYear = new Date().getFullYear();
 
   .main-nav a:hover,
   .main-nav a.active {
-    color: #2563eb;
+    color: var(--accent);
+  }
+
+  /* Theme Toggle */
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #263449;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle:hover {
+    background: #374151;
+    border-color: var(--accent);
+  }
+
+  .theme-icon {
+    font-size: 22px;
+    line-height: 1;
   }
 
   /* Footer */
   .site-footer {
     width: 100%;
-    border-top: 1px solid #e2e8f0;
-    background: #f7f9fc;
+    border-top: 1px solid var(--border);
+    background: var(--bg-secondary);
   }
 
   .footer-container {
@@ -184,7 +295,7 @@ const currentYear = new Date().getFullYear();
   .footer-container p {
     margin: 0;
     font-size: 13px;
-    color: #64748b;
+    color: var(--text-secondary);
   }
 
   .footer-links {
@@ -194,14 +305,14 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer-links a {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 13px;
     text-decoration: none;
     transition: color 0.2s ease;
   }
 
   .footer-links a:hover {
-    color: #2563eb;
+    color: var(--accent);
   }
 
   /* Mobile Adaptation */
@@ -211,8 +322,7 @@ const currentYear = new Date().getFullYear();
       min-height: auto;
       padding: 14px 16px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      justify-items: start;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 12px;
     }
 
@@ -220,8 +330,15 @@ const currentYear = new Date().getFullYear();
       font-size: 15px;
     }
 
+    .theme-toggle {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
     .main-nav {
       width: 100%;
+      grid-column: 1 / -1;
+      grid-row: 2;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -232,7 +349,8 @@ const currentYear = new Date().getFullYear();
       font-size: 13px;
       white-space: nowrap;
     }
-        .footer-container {
+
+    .footer-container {
       width: 100%;
       padding: 20px 16px;
       flex-direction: column;
