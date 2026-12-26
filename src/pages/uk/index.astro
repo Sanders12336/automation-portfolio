@@ -1,0 +1,12 @@
+
+---
+import Layout from '../../layouts/Layout.astro';
+import HomePage from '../../components/HomePage.astro';
+import { getTranslations } from '../../i18n';
+
+const content = getTranslations('uk').home;
+---
+
+<Layout>
+  <HomePage content={content} />
+</Layout>

@@ -1,21 +1,23 @@
 
 ---
+import { getTranslations, type Locale } from "../i18n";
+
 const currentYear = new Date().getFullYear();
+
+const locale = (Astro.currentLocale || "en") as Locale;
+const t = getTranslations(locale);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="AI Automation Specialist combining business operations experience with AI and automation technologies."
-    />
+    <meta name="description" content={t.site.description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <title>Sergey Sidorov | AI Automation Specialist</title>
+    <title>{t.site.title}</title>
 
     <script is:inline>
       (() => {
@@ -30,28 +32,40 @@ const currentYear = new Date().getFullYear();
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
-  </head>
+    </head>
 
-  <body>
-    <header class="site-header">
-      <div class="header-container">
-        <a class="logo" href="/" aria-label="Home">
+      <body>
+        <header class="site-header">
+        <div class="header-container">
+        <a
+        class="logo"
+        href={locale === "en" ? "/" : `/${locale}/`}
+        aria-label={t.navigation.homeAriaLabel}
+        >
           SERGEY <span>SIDOROV</span>
         </a>
 
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="/" class="active">Home</a>
-          <a href="/#projects">Projects</a>
-          <a href="/#about">What I Do</a>
-          <a href="/#contact">Contact</a>
+        <nav class="main-nav" aria-label={t.navigation.ariaLabel}>
+        <a href={locale === "en" ? "/" : `/${locale}/`} class="active">
+        {t.navigation.home}
+        </a>
+        <a href={locale === "en" ? "/#projects" : `/${locale}/#projects`}>
+        {t.navigation.projects}
+        </a>
+        <a href={locale === "en" ? "/#about" : `/${locale}/#about`}>
+        {t.navigation.whatIDo}
+        </a>
+        <a href={locale === "en" ? "/#contact" : `/${locale}/#contact`}>
+        {t.navigation.contact}
+        </a>
         </nav>
 
         <button
           class="theme-toggle"
           type="button"
-          aria-label="Switch to dark mode"
+          aria-label={t.theme.switchToDark}
           aria-pressed="false"
-        >
+          >
           <span class="theme-icon" aria-hidden="true">☾</span>
         </button>
       </div>
@@ -61,18 +75,18 @@ const currentYear = new Date().getFullYear();
 
     <footer class="site-footer">
       <div class="footer-container">
-        <p>© {currentYear} Sergey Sidorov. All rights reserved.</p>
+        <p>© {currentYear} Sergey Sidorov. {t.footer.copyright}</p>
 
         <div class="footer-links">
           <a
-            href="https://t.me/serg_ai_autom"
-            target="_blank"
-            rel="noopener noreferrer"
+          href="https://t.me/serg_ai_autom"
+          target="_blank"
+          rel="noopener noreferrer"
           >
-            Telegram
+          {t.footer.telegram}
           </a>
 
-          <a href="mailto:sanderssergey@gmail.com">Email</a>
+          <a href="mailto:sanderssergey@gmail.com">{t.footer.email}</a>
         </div>
       </div>
     </footer>
@@ -86,11 +100,20 @@ const currentYear = new Date().getFullYear();
         function updateThemeButton(theme) {
           const isDark = theme === 'dark';
 
-          themeToggle.setAttribute('aria-pressed', String(isDark));
           themeToggle.setAttribute(
-            'aria-label',
-            isDark ? 'Switch to light mode' : 'Switch to dark mode'
-          );
+         'aria-label',
+         isDark
+         ? document.documentElement.lang === 'uk'
+         ? 'Увімкнути світлу тему'
+        : document.documentElement.lang === 'ru'
+        ? 'Включить светлую тему'
+        : 'Switch to light mode'
+        : document.documentElement.lang === 'uk'
+        ? 'Увімкнути темну тему'
+        : document.documentElement.lang === 'ru'
+        ? 'Включить тёмную тему'
+        : 'Switch to dark mode'
+);
 
           themeToggle.querySelector('.theme-icon').textContent =
             isDark ? '☀' : '☾';
