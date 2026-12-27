@@ -13,7 +13,10 @@ const content = sections[locale];
 const projectsHref = locale === "en" ? "/#projects" : `/${locale}/#projects`;
 ---
 
-<Layout>
+<Layout
+  title={content.hero.title}
+  description={content.hero.intro}
+>
   <main>
     <section class="project-hero">
       <a href={projectsHref} class="back-link">{content.hero.back}</a>

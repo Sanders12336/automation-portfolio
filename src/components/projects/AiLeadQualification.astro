@@ -9,12 +9,19 @@ import type { Locale } from "../../i18n";
 
 const locale = (Astro.currentLocale || "en") as Locale;
 const content = sections[locale];
-
+const metaDescriptions: Record<Locale, string> = {
+  en: "An n8n and Telegram bot that collects and qualifies leads with AI, prioritizes opportunities, stores data in Google Sheets and alerts managers to Hot leads.",
+  uk: "Telegram-бот на n8n автоматизує збір і кваліфікацію заявок за допомогою ШІ, визначає пріоритетність лідів, зберігає дані в Google Sheets та сповіщає менеджерів про гарячі заявки.",
+  ru: "Telegram-бот на n8n автоматизирует сбор и квалификацию заявок с помощью ИИ, определяет приоритетность лидов, сохраняет данные в Google Sheets и уведомляет менеджеров о горячих заявках.",
+};
 const projectsHref =
   locale === "en" ? "/#projects" : `/${locale}/#projects`;
 ---
 
-<Layout>
+<Layout
+  title={content.hero.title}
+  description={metaDescriptions[locale]}
+>
   <main>
     <section class="project-hero">
       <a href={projectsHref} class="back-link">

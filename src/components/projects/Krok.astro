@@ -9,14 +9,9 @@ const content = sections[locale];
 
 const projectsHref = locale === "en" ? "/#projects" : `/${locale}/#projects`;
 
-const metaDescriptions: Record<Locale, string> = {
-  en: "An n8n automation case study combining AI lead qualification, CRM processing, Klaviyo segmentation and manager reporting.",
-  uk: "Практичний кейс автоматизації на n8n: AI-кваліфікація лідів, обробка CRM, сегментація Klaviyo та звітність для менеджера.",
-  ru: "Практический кейс автоматизации на n8n: AI-квалификация лидов, обработка CRM, сегментация Klaviyo и отчётность для менеджера.",
-};
 ---
 
-<Layout title={content.hero.title} description={metaDescriptions[locale]}>
+<Layout title={content.hero.title} description={content.hero.description}>
   <main class="project-page">
     <header class="project-hero">
       <a class="back-link" href={projectsHref}>← {content.hero.back}</a>

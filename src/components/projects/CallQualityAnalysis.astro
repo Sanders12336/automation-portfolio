@@ -6,9 +6,17 @@ import type { Locale } from "../../i18n";
 
 const locale = (Astro.currentLocale || "en") as Locale;
 const content = sections[locale];
+const metaDescriptions: Record<Locale, string> = {
+  en: "AI-powered call quality analysis with n8n, AssemblyAI and OpenRouter. Transcribes Ukrainian calls, evaluates sentiment and operator performance, and reduces manual QA workload.",
+  uk: "AI-система на n8n для аналізу якості обслуговування: транскрибує українські дзвінки, оцінює настрій клієнтів і роботу операторів та скорочує ручну перевірку.",
+  ru: "AI-система на n8n для анализа качества обслуживания: транскрибирует украинские звонки, оценивает настроение клиентов и работу операторов, сокращая ручную проверку.",
+};
 ---
 
-<Layout>
+<Layout
+  title={content.title}
+  description={metaDescriptions[locale]}
+>
   <main>
     <section class="project-hero">
       <a href={locale === "en" ? "/#projects" : `/${locale}/#projects`} class="back-link">
