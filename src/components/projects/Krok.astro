@@ -1,0 +1,894 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import { sections, technologies } from "../../i18n/projects/krok";
+import type { Locale } from "../../i18n";
+
+const locale = (Astro.currentLocale || "en") as Locale;
+const content = sections[locale];
+
+const projectsHref = locale === "en" ? "/#projects" : `/${locale}/#projects`;
+
+const metaDescriptions: Record<Locale, string> = {
+  en: "An n8n automation case study combining AI lead qualification, CRM processing, Klaviyo segmentation and manager reporting.",
+  uk: "Практичний кейс автоматизації на n8n: AI-кваліфікація лідів, обробка CRM, сегментація Klaviyo та звітність для менеджера.",
+  ru: "Практический кейс автоматизации на n8n: AI-квалификация лидов, обработка CRM, сегментация Klaviyo и отчётность для менеджера.",
+};
+---
+
+<Layout title={content.hero.title} description={metaDescriptions[locale]}>
+  <main class="project-page">
+    <header class="project-hero">
+      <a class="back-link" href={projectsHref}>← {content.hero.back}</a>
+
+      <div class="hero-top">
+        <div>
+          <span class="project-category">{content.hero.category}</span>
+          <h1>{content.hero.title}</h1>
+          <p class="hero-description">{content.hero.description}</p>
+        </div>
+        <span class="status">{content.hero.status}</span>
+      </div>
+
+      <div class="tech-list">
+        {technologies.map((technology) => (
+          <span class="tech-tag">{technology}</span>
+        ))}
+      </div>
+
+      <div class="project-meta">
+        {content.hero.meta.map((item) => (
+          <div>
+            <span class="meta-label">{item.label}</span>
+            <strong>{item.value}</strong>
+          </div>
+        ))}
+      </div>
+
+      <p class="project-context">
+        <strong>{content.hero.contextLabel}:</strong> {content.hero.context}
+      </p>
+    </header>
+
+    <section class="project-section">
+      <h2>1. {content.challenge.title}</h2>
+      <p>{content.challenge.intro}</p>
+      <ul class="content-list">
+        {content.challenge.list.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section class="project-section">
+      <h2>2. {content.architecture.title}</h2>
+      <p>{content.architecture.intro}</p>
+
+      <div class="architecture-grid">
+        {content.architecture.workflows.map((workflow) => (
+          <article class="architecture-card">
+            <span class="architecture-number">{workflow.number}</span>
+            <h3>{workflow.title}</h3>
+            <p>{workflow.description}</p>
+            <span class="architecture-flow">{workflow.flow}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>3. {content.leadProcessing.title}</h2>
+      <p>{content.leadProcessing.intro}</p>
+
+      <figure class="screenshot screenshot-wide">
+        <img
+          src={content.leadProcessing.image.src}
+          alt={content.leadProcessing.image.alt}
+          loading="lazy"
+        />
+        <figcaption>{content.leadProcessing.image.caption}</figcaption>
+      </figure>
+
+      <div class="workflow-list">
+        {content.leadProcessing.steps.map((step) => (
+          <article class="workflow-step">
+            <span class="step-number">{step.number}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>4. {content.qualification.title}</h2>
+      <p>{content.qualification.intro}</p>
+
+      <div class="qualification-grid">
+        {content.qualification.cards.map((card, index) => (
+          <article class:list={["qualification-card", ["hot", "warm", "cold"][index]]}>
+            <div class="qualification-heading">
+              <span class="classification-dot"></span>
+              <h3>{card.name}</h3>
+            </div>
+            <p>{card.description}</p>
+            <p class="classification-action">{card.action}</p>
+            <img src={card.image.src} alt={card.image.alt} loading="lazy" />
+          </article>
+        ))}
+      </div>
+
+      <div class="technical-note">
+        <h3>{content.qualification.technicalTitle}</h3>
+        <p>{content.qualification.fieldsIntro}</p>
+        <ul class="content-list">
+          {content.qualification.fields.map((field) => (
+            <li><strong>{field.name}</strong> — {field.description}</li>
+          ))}
+        </ul>
+        <p>{content.qualification.security}</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>5. {content.crm.title}</h2>
+      {content.crm.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+
+      <div class="process-grid">
+        {content.crm.cards.map((card) => (
+          <article class="process-card">
+            <h3>{card.title}</h3>
+            <p>{card.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>6. {content.notifications.title}</h2>
+      <div class="two-column">
+        {content.notifications.cards.map((card) => (
+          <article class="info-card">
+            <h3>{card.title}</h3>
+            {card.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>7. {content.segmentation.title}</h2>
+      <p>{content.segmentation.intro}</p>
+
+      <div class="segmentation-grid">
+        {content.segmentation.segments.map((segment, index) => (
+          <div class="segment-item">
+            <span class:list={["segment-label", ["hot-label", "warm-label", "cold-label"][index]]}>
+              {segment.label}
+            </span>
+            <p>{segment.list}</p>
+          </div>
+        ))}
+      </div>
+
+      <figure class="screenshot">
+        <img
+          src={content.segmentation.image.src}
+          alt={content.segmentation.image.alt}
+          loading="lazy"
+        />
+        <figcaption>{content.segmentation.image.caption}</figcaption>
+      </figure>
+
+      <div class="technical-note">
+        <h3>{content.segmentation.technicalTitle}</h3>
+        {content.segmentation.technicalParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>8. {content.sync.title}</h2>
+      <p>{content.sync.intro}</p>
+
+      <figure class="screenshot screenshot-wide">
+        <img
+          src={content.sync.image.src}
+          alt={content.sync.image.alt}
+          loading="lazy"
+        />
+        <figcaption>{content.sync.image.caption}</figcaption>
+      </figure>
+
+      <div class="technical-note">
+        <h3>{content.sync.executionTitle}</h3>
+        {content.sync.executionParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>9. {content.report.title}</h2>
+      <p>{content.report.intro}</p>
+
+      <div class="report-flow">
+        {content.report.steps.map((step, index) => (
+        <>
+      <div class="report-step">
+        {step.title}<br />
+        <span>{step.description}</span>
+      </div>
+      {index < content.report.steps.length - 1 && (
+        <span class="report-arrow">→</span>
+      )}
+        </>
+        ))}
+      </div>
+
+      <p>{content.report.closing}</p>
+    </section>
+
+    <section class="project-section">
+      <h2>10. {content.testing.title}</h2>
+      <p>{content.testing.intro}</p>
+
+      <div class="results-grid">
+        {content.testing.results.map((result) => (
+          <article class="result-card">
+            <strong>{result.value}</strong>
+            <span>{result.label}</span>
+          </article>
+        ))}
+      </div>
+
+      <div class="technical-note">
+        <h3>{content.testing.observedTitle}</h3>
+        <ul class="content-list">
+          {content.testing.observed.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>{content.testing.note}</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>11. {content.challenges.title}</h2>
+      <div class="challenge-list">
+        {content.challenges.items.map((item) => (
+          <article class="challenge-item">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>12. {content.limitations.title}</h2>
+      <p>{content.limitations.intro}</p>
+
+      <h3>{content.limitations.currentTitle}</h3>
+      <ul class="content-list">
+        {content.limitations.limitations.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h3>{content.limitations.nextTitle}</h3>
+      <ul class="content-list">
+        {content.limitations.nextSteps.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <footer class="project-footer">
+      <a href={projectsHref}>← {content.footer.back}</a>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+:global(body) {
+  background: var(--bg-primary);
+}
+
+.project-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+  color: var(--text-primary);
+}
+
+.project-hero {
+  padding: 0 0 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.back-link,
+.project-footer a {
+  display: inline-block;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+
+.back-link:hover,
+.project-footer a:hover {
+  text-decoration: underline;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.project-category {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 850px;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.hero-description {
+  max-width: 760px;
+  margin: 20px 0 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.status {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: var(--bg-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 28px;
+}
+
+.tech-tag {
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.project-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+.project-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.meta-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.project-meta strong {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.project-context {
+  margin: 24px 0 0;
+  padding: 16px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.project-section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-section h2 {
+  margin: 0 0 20px;
+  color: var(--text-primary);
+  font-size: 27px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.project-section h3 {
+  margin: 0 0 10px;
+  color: var(--text-primary);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.project-section > p {
+  max-width: 900px;
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.project-section > h3 {
+  margin-top: 28px;
+}
+
+.content-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding-left: 22px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.architecture-card,
+.process-card,
+.info-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.architecture-number {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.architecture-card p,
+.process-card p,
+.info-card p {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.architecture-flow {
+  display: block;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.screenshot {
+  margin: 28px 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+.screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+
+.screenshot figcaption {
+  padding: 12px 4px 2px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.workflow-list {
+  display: grid;
+  gap: 0;
+  margin-top: 32px;
+}
+
+.workflow-step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.workflow-step h3 {
+  margin: 0 0 8px;
+}
+
+.workflow-step p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.qualification-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.qualification-card {
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+
+.qualification-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.qualification-heading h3 {
+  margin: 0;
+}
+
+.classification-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.hot .classification-dot {
+  background: #dc6b6b;
+}
+
+.warm .classification-dot {
+  background: #d69e36;
+}
+
+.cold .classification-dot {
+  background: #4d91d8;
+}
+
+.qualification-card p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.qualification-card .classification-action {
+  min-height: 42px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.qualification-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.technical-note {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+.technical-note p {
+  margin: 8px 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.technical-note .content-list {
+  font-size: 14px;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.segmentation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.segment-item {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+
+.segment-item p {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.segment-label {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hot-label {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.warm-label {
+  background: #fffbeb;
+  color: #a16207;
+}
+
+.cold-label {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.report-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.report-step {
+  padding: 18px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.report-step span {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.report-arrow {
+  color: var(--text-secondary);
+  font-size: 20px;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 26px 0;
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+
+.result-card strong {
+  color: var(--accent);
+  font-size: 25px;
+  letter-spacing: -0.03em;
+}
+
+.result-card span {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.challenge-list {
+  display: grid;
+  gap: 0;
+  margin-top: 20px;
+}
+
+.challenge-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.challenge-item p {
+  max-width: 900px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.project-footer {
+  padding-top: 36px;
+}
+
+.project-footer a {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .architecture-grid,
+  .qualification-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .report-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .report-arrow {
+    transform: rotate(90deg);
+    text-align: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .project-page {
+    padding: 28px 20px 56px;
+  }
+
+  .hero-top {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .project-meta {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .project-section {
+    padding: 36px 0;
+  }
+
+  .project-section h2 {
+    font-size: 23px;
+  }
+
+  .architecture-grid,
+  .qualification-grid,
+  .process-grid,
+  .two-column,
+  .segmentation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-step {
+    grid-template-columns: 38px 1fr;
+    gap: 12px;
+  }
+
+  .step-number {
+    width: 34px;
+    height: 34px;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .screenshot {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .project-page {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .result-card {
+    padding: 15px;
+  }
+
+  .result-card strong {
+    font-size: 21px;
+  }
+}
+</style>

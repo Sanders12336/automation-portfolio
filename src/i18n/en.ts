@@ -103,7 +103,7 @@ const en = {
           description:
             "An AI-powered Telegram content assistant that generates social media posts and images from user prompts, analyzes uploaded photos, supports iterative content editing and image regeneration, and provides a preview before publication.",
           technologies: "n8n · AI Content Generation · Image Generation · Telegram",
-          status: "Functional Prototype",
+          status: "Working",
         },
         {
           number: "05",

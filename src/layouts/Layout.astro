@@ -6,6 +6,13 @@ const currentYear = new Date().getFullYear();
 
 const locale = (Astro.currentLocale || "en") as Locale;
 const t = getTranslations(locale);
+const currentPath = Astro.url.pathname.replace(/^\/(uk|ru)(?=\/|$)/, "") || "/";
+
+const languageLinks = {
+  en: currentPath,
+  uk: `/uk${currentPath === "/" ? "/" : currentPath}`,
+  ru: `/ru${currentPath === "/" ? "/" : currentPath}`,
+};
 ---
 
 <!doctype html>
@@ -59,7 +66,11 @@ const t = getTranslations(locale);
         {t.navigation.contact}
         </a>
         </nav>
-
+          <div class="language-switcher" aria-label="Language">
+          <a href={languageLinks.en} class:list={{ active: locale === "en" }}>EN</a>
+          <a href={languageLinks.uk} class:list={{ active: locale === "uk" }}>UK</a>
+          <a href={languageLinks.ru} class:list={{ active: locale === "ru" }}>RU</a>
+          </div>
         <button
           class="theme-toggle"
           type="button"
@@ -269,7 +280,35 @@ const t = getTranslations(locale);
   .main-nav a.active {
     color: var(--accent);
   }
+  /* Language Switcher */
+  .language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
 
+  .language-switcher a {
+    padding: 5px 8px;
+    border-radius: 14px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .language-switcher a:hover {
+    color: var(--accent);
+  }
+
+  .language-switcher a.active {
+    background: var(--accent);
+    color: #ffffff;
+  }
   /* Theme Toggle */
   .theme-toggle {
     display: inline-flex;
@@ -357,7 +396,11 @@ const t = getTranslations(locale);
       grid-column: 2;
       grid-row: 1;
     }
-
+    .language-switcher {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      justify-content: center;
+    }
     .main-nav {
       width: 100%;
       grid-column: 1 / -1;
